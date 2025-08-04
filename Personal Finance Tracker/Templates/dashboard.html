@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <!-- Total spending summary -->
+    <h2>Spending Summary</h2>
+    <p>Total Spent: £{{ total }}</p>
+
+    <!-- Category-wise breakdown of expenses -->
+    <h3>By Category:</h3>
+    <ul>
+        {% for cat, amount in summary.items() %}
+        <li>{{ cat }}: £{{ amount | round(2) }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Preview of first 5 transactions -->
+    <h3>First 5 Transactions</h3>
+    {{ tables[0]|safe }}
+
+    <!-- Link to go back to upload form -->
+    <a href="/">Upload another file</a>
+</body>
+</html>
